@@ -12,6 +12,7 @@ $accountName = "NotLoggedIn";
     <head>
         <meta charset="utf-8">
         <title><?= htmlspecialchars($websiteName)?></title>
+        <link rel="stylesheet" href="css/main.css">
     </head>
     <body>
     <div>
