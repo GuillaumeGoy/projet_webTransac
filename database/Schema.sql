@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Aug 26, 2026 at 09:03 PM
+-- Generation Time: Sep 02, 2026 at 06:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -96,6 +96,7 @@ CREATE TABLE `user` (
   `username` varchar(15) NOT NULL,
   `password` varchar(255) NOT NULL COMMENT 'To Mask',
   `email` varchar(255) NOT NULL,
+  `Nom` tinytext NOT NULL,
   `roles` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`roles`)),
   `creationDate` date DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

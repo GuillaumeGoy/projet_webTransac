@@ -1,0 +1,2 @@
+INSERT INTO `genre` (`genre_id`, `name`) VALUES (NULL, 'Hero_Shooter');
+INSERT INTO `games` (`game_id`, `name`, `genre`) VALUES ('0', 'Overwatch', '1'), ('1', 'Marvel_Rivals', '1');
