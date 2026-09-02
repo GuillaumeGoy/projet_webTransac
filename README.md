@@ -36,4 +36,5 @@ Pour start:
     </Directory>
     <--------->
 
-2.  Aller sur le http://localhost/website/
+2.  Preparer la Database. Utiliser le schema provided dans /database. Import -> Schema.sql
+3.  Aller sur le http://localhost/website/
