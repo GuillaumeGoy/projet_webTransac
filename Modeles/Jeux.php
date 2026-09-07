@@ -1,18 +1,15 @@
-$messages = [];
-$messageErreur = null;
+<?php
 
-try{
-    require __DIR__ . '/config/database.php';
+declare(strict_types=1);
 
+function obtenirJeux(PDO $pdo): array
+{
     $requete = $pdo->prepare(
-        'SELECT game_id, name, genre
-        FROM games
-        ORDER BY genre DESC, id DESC' 
+        'SELECT game_id, game, genre
+         FROM games
+         ORDER BY date_publie DESC, id DESC'
     );
     $requete->execute();
-    $messages = $requete -> fetchAll();
-} catch(Throwable $exception){
-    error_log($exception->getMessage());
-    $messageErreur = 'Impossible de charger les messages.';
-}
 
+    return $requete->fetchAll();
+}
