@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Aug 26, 2026 at 09:03 PM
+-- Generation Time: Sep 08, 2026 at 11:48 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -29,9 +29,17 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `games` (
   `game_id` int(11) NOT NULL,
-  `name` tinytext NOT NULL,
+  `game_name` tinytext NOT NULL,
   `genre` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `games`
+--
+
+INSERT INTO `games` (`game_id`, `game_name`, `genre`) VALUES
+(1, 'Overwatch', 1),
+(2, 'Marvel_Rivals', 1);
 
 -- --------------------------------------------------------
 
@@ -41,8 +49,15 @@ CREATE TABLE `games` (
 
 CREATE TABLE `genre` (
   `genre_id` int(11) NOT NULL,
-  `name` tinytext NOT NULL
+  `genre_name` tinytext NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `genre`
+--
+
+INSERT INTO `genre` (`genre_id`, `genre_name`) VALUES
+(1, 'Hero_Shooter');
 
 -- --------------------------------------------------------
 
@@ -52,10 +67,10 @@ CREATE TABLE `genre` (
 
 CREATE TABLE `team` (
   `team_id` int(11) NOT NULL,
-  `name` tinytext NOT NULL,
-  `leader` int(11) NOT NULL,
-  `players` int(11) NOT NULL,
-  `coach` tinytext DEFAULT NULL
+  `team_name` tinytext NOT NULL,
+  `leader_link` int(11) NOT NULL,
+  `players_link` int(11) NOT NULL,
+  `coach_link` tinytext DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -77,12 +92,12 @@ CREATE TABLE `team_members` (
 
 CREATE TABLE `tournaments` (
   `tournament_id` int(11) NOT NULL,
-  `name` tinytext NOT NULL,
-  `team` int(11) NOT NULL,
-  `game` int(11) NOT NULL,
-  `genre` int(11) NOT NULL,
-  `host` int(11) NOT NULL,
-  `location` tinytext DEFAULT NULL
+  `tour_name` tinytext NOT NULL,
+  `team_link` int(11) NOT NULL,
+  `game_link` int(11) NOT NULL,
+  `genre_link` int(11) NOT NULL,
+  `host_link` int(11) NOT NULL,
+  `location_name` tinytext DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -96,6 +111,7 @@ CREATE TABLE `user` (
   `username` varchar(15) NOT NULL,
   `password` varchar(255) NOT NULL COMMENT 'To Mask',
   `email` varchar(255) NOT NULL,
+  `Nom` tinytext NOT NULL,
   `roles` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`roles`)),
   `creationDate` date DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -122,8 +138,8 @@ ALTER TABLE `genre`
 --
 ALTER TABLE `team`
   ADD PRIMARY KEY (`team_id`),
-  ADD KEY `leader` (`leader`,`coach`(255)),
-  ADD KEY `players` (`players`);
+  ADD KEY `leader` (`leader_link`,`coach_link`(255)),
+  ADD KEY `players` (`players_link`);
 
 --
 -- Indexes for table `team_members`
@@ -137,9 +153,9 @@ ALTER TABLE `team_members`
 --
 ALTER TABLE `tournaments`
   ADD PRIMARY KEY (`tournament_id`),
-  ADD KEY `genre` (`genre`),
-  ADD KEY `team` (`team`,`game`,`host`),
-  ADD KEY `game` (`game`);
+  ADD KEY `genre` (`genre_link`),
+  ADD KEY `team` (`team_link`,`game_link`,`host_link`),
+  ADD KEY `game` (`game_link`);
 
 --
 -- Indexes for table `user`
@@ -155,13 +171,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `games`
 --
 ALTER TABLE `games`
-  MODIFY `game_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `game_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `genre`
 --
 ALTER TABLE `genre`
-  MODIFY `genre_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `genre_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `tournaments`
@@ -183,7 +199,7 @@ ALTER TABLE `games`
 -- Constraints for table `team`
 --
 ALTER TABLE `team`
-  ADD CONSTRAINT `team_ibfk_1` FOREIGN KEY (`team_id`) REFERENCES `tournaments` (`team`) ON DELETE CASCADE;
+  ADD CONSTRAINT `team_ibfk_1` FOREIGN KEY (`team_id`) REFERENCES `tournaments` (`team_link`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `team_members`
@@ -196,8 +212,8 @@ ALTER TABLE `team_members`
 -- Constraints for table `tournaments`
 --
 ALTER TABLE `tournaments`
-  ADD CONSTRAINT `tournaments_ibfk_1` FOREIGN KEY (`genre`) REFERENCES `genre` (`genre_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `tournaments_ibfk_2` FOREIGN KEY (`game`) REFERENCES `games` (`game_id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `tournaments_ibfk_1` FOREIGN KEY (`genre_link`) REFERENCES `genre` (`genre_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `tournaments_ibfk_2` FOREIGN KEY (`game_link`) REFERENCES `games` (`game_id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
