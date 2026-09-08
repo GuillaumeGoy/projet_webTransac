@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+
+
 try{
-    require_once __DIR__ . '/config/databse.php';
-    require_once __DIR__ . '/Modeles/Jeux.php';
-    require_once __DIR__ . '/Controleurs/jeu-controleur.php';
+    require_once __DIR__ . '/config/db.php';
+    require_once __DIR__ . '/Modeles/jeux.php';
+    require_once __DIR__ . '/Controleurs/jeu_controleur.php';
 
     afficherJeux($pdo);
 
@@ -13,6 +15,7 @@ try{
     error_log($exception->getMessage());
     
     $titrePage = 'Erreur';
-    $messageErreur = 'Impossible de charger les articles.';
+    $messageErreur = 'Impossible de charger les jeux.';
+    $messageErreur = $exception->getMessage() . ' in ' . $exception->getFile() . ' on line ' . $exception->getLine();
     require __DIR__ . '/Vues/erreur.php';
 }
