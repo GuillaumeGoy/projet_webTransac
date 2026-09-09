@@ -7,9 +7,10 @@ try {
     require_once __DIR__ . '/config/db.php';
     require_once __DIR__ . '/Modeles/jeux.php';
     require_once __DIR__ . '/Controleurs/jeu_controleur.php';
+    require_once __DIR__ . '/Controleurs/topBar_controleur.php';
 
-    $webname = "Esport Manager";
 
+    afficherTopBar($pdo);
     afficherJeux($pdo);
 } catch (Throwable $exception) {
     error_log($exception->getMessage());
