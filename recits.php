@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Récits Utilisateur et Conditions d'Acceptation</title>
 </head>
+
 <body>
 
     <h1>Récits Utilisateur &amp; Conditions d'Acceptation</h1>
@@ -85,12 +86,12 @@
     </article>
 
     <article>
-        <h2>8. Consultation de l'espace commentaire d'une équipe</h2>
+        <h2>8. Management des jeux(creation de genre+jeux)</h2>
         <p><strong>Récit utilisateur :</strong> En tant qu'utilisateur, je veux accéder à la page de mon équipe pour lire et suivre les commentaires laissés par les membres ou les fans.</p>
         <h3>Conditions d'acceptation :</h3>
         <ul>
-            <li>La section des commentaires est accessible directement depuis la page de profil de l'équipe.</li>
-            <li>Les commentaires s'affichent par ordre chronologique (du plus récent au plus ancien ou inversement).</li>
+            <li>Permet de creer un jeux pour les tournois, rajout de genre si besoin.</li>
+            <li>Modification du jeux comme le nom ou le genre.</li>
         </ul>
     </article>
 
@@ -117,4 +118,5 @@
     </article>
 
 </body>
+
 </html>
