@@ -8,6 +8,7 @@
         <tourn>
             <h2><?= htmlspecialchars($tourn['tour_name']) ?></h2>
             <p><?= htmlspecialchars($tourn['location_name']) ?></p>
+            <p>Games in this tournament: <?= htmlspecialchars($tourn['nom_jeu']) ?> </p>
         </tourn>
     <?php endforeach; ?>
 <?php endif; ?>
