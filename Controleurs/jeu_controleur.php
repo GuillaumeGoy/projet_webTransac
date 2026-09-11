@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../Modeles/jeux.php'; 
+require_once __DIR__ . '/../Modeles/jeux_modele.php';
 
-function afficherJeux(PDO $pdo) : void
+function afficherJeux(PDO $pdo): void
 {
     $jeux = obtenirJeux($pdo);
     $titrePage = "Jeux disponibles";
 
-    require __DIR__ . '/../Vues/choix_jeux.php';
+    require __DIR__ . '/../Vues/jeux/choix_jeux.php';
 }
