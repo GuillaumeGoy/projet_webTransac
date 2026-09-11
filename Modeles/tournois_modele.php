@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-function obtenirJeux(PDO $pdo): array
+function obtenirTournois(PDO $pdo): array
 {
     $requete = $pdo->prepare(
         'SELECT tournament_id, tour_name, team_link, game_link, genre_link, host_link, location_name

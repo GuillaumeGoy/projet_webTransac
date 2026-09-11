@@ -8,10 +8,10 @@ try {
     require_once __DIR__ . '/Modeles/jeux_modele.php';
     require_once __DIR__ . '/Controleurs/jeu_controleur.php';
     require_once __DIR__ . '/Controleurs/topBar_controleur.php';
-
+    require_once __DIR__ . '/Controleurs/tournois_controleur.php';
 
     afficherTopBar($pdo);
-    afficherJeux($pdo);
+    afficherTournois($pdo);
 } catch (Throwable $exception) {
     error_log($exception->getMessage());
 

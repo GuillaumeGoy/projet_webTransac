@@ -6,9 +6,9 @@ require_once __DIR__ . '/../Modeles/tournois_modele.php';
 
 function afficherTournois(PDO $pdo): void
 {
-    $jeux = obtenirTournois($pdo);
+    $tournois = obtenirTournois($pdo);
 
     $titrePage = "Listes des tournois";
 
-    require __DIR__ . '/../Vues/jeux/choix_jeux.php';
+    require __DIR__ . '/../Vues/tournois/tournois.php';
 }
