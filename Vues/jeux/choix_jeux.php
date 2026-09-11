@@ -7,7 +7,13 @@
     <?php foreach ($jeux as $jeu): ?>
         <jeu>
             <h2><?= htmlspecialchars($jeu['game_name'], ENT_QUOTES, 'UTF-8') ?></h2>
-            <h2><?= htmlspecialchars($jeu['genre'], ENT_QUOTES, 'UTF-8') ?></h2>
+            <?php if ($genre_name === []): ?>
+                <h2>Pas de genre.</h2>
+            <?php else : ?>
+                <?php foreach ($genres as $genre): ?>
+                    <h2>Genres: <?= nl2br(htmlspecialchars($genre['genre_name'], ENT_QUOTES, 'UTF-8')) ?> </h2>
+                <?php endforeach; ?>
+            <?php endif; ?>
             <p> Le id est : <?= htmlspecialchars($jeu['game_id'], ENT_QUOTES, 'UTF-8') ?></p>
         </jeu>
     <?php endforeach; ?>

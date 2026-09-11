@@ -14,7 +14,7 @@ function obtenirJeux(PDO $pdo): array
     return $requete->fetchAll();
 }
 
-function obternirJeux(PDO $pdo, int $id): ?array
+function obternirJeu(PDO $pdo, int $id): ?array
 {
     $requete = $pdo->prepare(
         'SELECT game_id, game_name, genre
