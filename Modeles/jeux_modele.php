@@ -1,29 +1,16 @@
 <?php
 
-declare(strict_types=1);
+declare(strict=1);
 
-function obtenirJeux(PDO $pdo): array
+function obtenirJeux(PDO $pdo, int $tournoi_id): array
 {
     $requete = $pdo->prepare(
-        'SELECT game_id, game_name, genre
-         FROM games
-         ORDER BY game_id DESC'
+        'SELECT aj.jeu_id, aj.nom_jeu
+        FROM tournaments_jeux tj
+        INNER JOIN all_jeux aj ON tj.jeu_id = aj.jeu_id
+        WHERE tj.tournament_id = :tournoi_id'
     );
-    $requete->execute();
 
+    $requete->execute(['tournoi_id' => $tournoi_id]);
     return $requete->fetchAll();
-}
-
-function obternirJeu(PDO $pdo, int $id): ?array
-{
-    $requete = $pdo->prepare(
-        'SELECT game_id, game_name, genre
-        FROM games
-        WHERE game_id = :id'
-    );
-    $requete->execute(['id' => $id]);
-
-    $jeu = $requete->fetch();
-
-    return $jeu ?: null;
 }

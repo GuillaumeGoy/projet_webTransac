@@ -7,6 +7,7 @@
     <?php foreach ($tournois as $tourn): ?>
         <tourn>
             <h2><?= htmlspecialchars($tourn['tour_name']) ?></h2>
+            <p><?= htmlspecialchars($tourn['location_name']) ?></p>
         </tourn>
     <?php endforeach; ?>
 <?php endif; ?>
