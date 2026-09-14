@@ -12,3 +12,17 @@ function afficherTournois(PDO $pdo): void
 
     require __DIR__ . '/../Vues/tournois/tournois.php';
 }
+
+function afficherUnTournois(PDO $pdo, int $id): void
+{
+    $tournoi = obtenirTournoi($pdo, $id);
+
+    if ($tournoi === null) {
+        afficherErreur('Article introuvable.', 404);
+        return;
+    }
+    $jeux = obtenirJeux($pdo, $id);
+    $titrePage = $tournoi['tourn_name'];
+
+    require __DIR__ . '/../Vues/tournois/unTournois.php';
+}

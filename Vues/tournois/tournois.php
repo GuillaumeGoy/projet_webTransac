@@ -6,9 +6,13 @@
 <?php else : ?>
     <?php foreach ($tournois as $tourn): ?>
         <tourn>
-            <h2><?= htmlspecialchars($tourn['tour_name']) ?></h2>
+            <h2>
+                <a href="index.php?action=tournament&id=<?= (int) $tourn['tournament_id'] ?>">
+                    <?= htmlspecialchars($tourn['tour_name']) ?>
+                </a>
+            </h2>
             <p><?= htmlspecialchars($tourn['location_name']) ?></p>
-            <p>Games in this tournament: <?= htmlspecialchars($tourn['nom_jeu']) ?> </p>
+            <p>Jeux du tournois: <?= htmlspecialchars($tourn['nom_jeu']) ?> </p>
         </tourn>
     <?php endforeach; ?>
 <?php endif; ?>
