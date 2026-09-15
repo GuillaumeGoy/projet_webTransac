@@ -17,7 +17,7 @@ demarrerSession();
 $action = $_GET['action'] ?? 'tournois';
 
 try {
-    require_once __DIR__ . '/config/database.php';
+    require_once __DIR__ . '/config/db.php';
 
     switch ($action) {
         case 'unTournois':

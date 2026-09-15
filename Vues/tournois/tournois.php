@@ -7,7 +7,7 @@
     <?php foreach ($tournois as $tourn): ?>
         <tourn>
             <h2>
-                <a href="index.php?action=tournament&id=<?= (int) $tourn['tournament_id'] ?>">
+                <a href="index.php?action=unTournois&id=<?= (int) $tourn['tournament_id'] ?>">
                     <?= htmlspecialchars($tourn['tour_name']) ?>
                 </a>
             </h2>

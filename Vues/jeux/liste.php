@@ -4,7 +4,7 @@
     <?php if ($jeux === []): ?>
         <p>Aucun jeux ajouter.</p>
     <?php else: ?>
-        <?php foreach ($jeux as $jeux): ?>
+        <?php foreach ($jeux as $jeu): ?>
             <jeu>
                 <p><?= nl2br(htmlspecialchars($jeu['nom_jeu'], ENT_QUOTES, 'UTF-8')) ?></p>
                 <p><?= nl2br(htmlspecialchars($jeu['genre'], ENT_QUOTES, 'UTF-8')) ?></p>
