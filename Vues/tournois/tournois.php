@@ -1,6 +1,13 @@
 <?php ob_start(); ?>
 <h1><?= htmlspecialchars($titrePage, ENT_QUOTES, 'utf-8') ?></h1>
 
+
+<p>
+    <a href="index.php?action=jeu-formulaire">
+        Ajouter un jeu
+    </a>
+</p>
+
 <?php if ($tournois === []): ?>
     <p> Aucun tournois est disponible</p>
 <?php else : ?>

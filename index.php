@@ -10,6 +10,7 @@ require_once __DIR__ . '/Modeles/tournois_modele.php';
 require_once __DIR__ . '/Modeles/jeux_modele.php';
 require_once __DIR__ . '/Controleurs/topBar_controleur.php';
 require_once __DIR__ . '/Controleurs/tournois_controleur.php';
+require_once __DIR__ . '/Controleurs/unTournois_controleur.php';
 require_once __DIR__ . '/Controleurs/erreur_controleur.php';
 
 

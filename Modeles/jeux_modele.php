@@ -14,3 +14,22 @@ function obtenirJeux(PDO $pdo, int $tournoi_id): array
     $requete->execute(['tournoi_id' => $tournoi_id]);
     return $requete->fetchAll();
 }
+
+function ajouterJeu(
+    PDO $pdo,
+    string $nomJeu,
+    string $desc,
+    string $genre
+): int {
+    $requete = $pdo->prepare(
+        'INSERT INTO all_jeux (nom_jeu, genre, jeux_desc)
+        VALUES (:nomJeu, :desc, :genre)'
+    );
+    $requete->execute([
+        'nomJeu' => $nomJeu,
+        'desc' => $desc,
+        'genre' => $contenu,
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
