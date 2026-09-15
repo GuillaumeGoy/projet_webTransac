@@ -2,10 +2,13 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Ecouter Xdebug avec Xampps",
+      "name": "Listen for Xdebug",
       "type": "php",
       "request": "launch",
-      "port": 9003
+      "port": 9003,
+      "pathMappings": {
+        "/opt/lampp/htdocs/website_": "${workspaceRoot}"
+      }
     }
   ]
 }

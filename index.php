@@ -20,7 +20,7 @@ try {
     require_once __DIR__ . '/config/database.php';
 
     switch ($action) {
-        case 'tournois':
+        case 'unTournois':
             $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
             if ($id === false || $id === null) {
                 afficherErreur('Identifiant invalide', 400);
@@ -30,7 +30,7 @@ try {
             afficherUnTournois($pdo, $id);
             break;
 
-        case 'tournois':
+        case "tournois":
             afficherTournois($pdo);
             break;
 
