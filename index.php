@@ -12,6 +12,7 @@ require_once __DIR__ . '/Controleurs/topBar_controleur.php';
 require_once __DIR__ . '/Controleurs/tournois_controleur.php';
 require_once __DIR__ . '/Controleurs/unTournois_controleur.php';
 require_once __DIR__ . '/Controleurs/erreur_controleur.php';
+require_once __DIR__ . '/Controleurs/jeu-controleur.php';
 
 
 demarrerSession();
@@ -33,6 +34,23 @@ try {
 
         case "tournois":
             afficherTournois($pdo);
+            obtenirToutJeux($pdo);
+            break;
+
+        case "jeu-formulaire":
+            afficherFormulaireJeu($pdo);
+            break;
+
+        case "jeu-ajouter":
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                afficherErreur('Méthode non permise.', 405);
+                break;
+            }
+            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
+                afficherErreur('Requête refusée.', 403);
+                break;
+            }
+            ajouterJeuAction($pdo);
             break;
 
         default:

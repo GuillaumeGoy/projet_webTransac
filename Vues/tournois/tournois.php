@@ -24,6 +24,9 @@
     <?php endforeach; ?>
 <?php endif; ?>
 
+<?php require __DIR__ . '/../jeux/liste.php'; ?>
+
+
 <?php
 $contenu = ob_get_clean();
 require __DIR__ . '/../gabarit.php';

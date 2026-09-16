@@ -10,5 +10,6 @@ function afficherTournois(PDO $pdo): void
 
     $titrePage = "Listes des tournois";
 
+    $jeux = obtenirToutJeux($pdo);
     require __DIR__ . '/../Vues/tournois/tournois.php';
 }
