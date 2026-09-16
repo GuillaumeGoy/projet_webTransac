@@ -36,13 +36,37 @@ function ajouterJeu(
 ): int {
     $requete = $pdo->prepare(
         'INSERT INTO all_jeux (nom_jeu, genre, jeux_desc)
-        VALUES (:nomJeu, :desc, :genre)'
+        VALUES (:nomJeu, :genre :desc)'
     );
     $requete->execute([
         'nomJeu' => $nomJeu,
-        'desc' => $desc,
         'genre' => $genre,
+        'jeux_desc' => $desc,
     ]);
 
     return (int) $pdo->lastInsertId();
+}
+function obtenirJeu(PDO $pdo, int $id): ?array
+{
+    $requete = $pdo->prepare(
+        'SELECT jeu_id, nom_jeu, genre, jeux_desc
+        FROM all_jeux
+        WHERE jeu_id = :jeu_id'
+    );
+
+    $requete->execute(['jeu_id' => $id]);
+    $jeu = $requete->fetch();
+
+    return $jeu ?: null;
+}
+
+function supprimerJeu(PDO $pdo, int $id): bool
+{
+    $requete = $pdo->prepare(
+        'DELETE FROM all_jeux WHERE jeu_id = :jeu_id'
+    );
+
+    $requete->execute(['jeu_id' => $id]);
+
+    return $requete->rowCount() === 1;
 }

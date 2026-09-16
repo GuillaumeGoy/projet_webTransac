@@ -15,7 +15,7 @@ function ajouterJeuAction(PDO $pdo): void
 {
     $nom_jeu = trim((string) ($_POST['nom_jeu'] ?? ''));
     $desc = trim((string) ($_POST['desc'] ?? ''));
-    $genre = trim((string) ($_POST['contenu'] ?? ''));
+    $genre = trim((string) ($_POST['genre'] ?? ''));
     $erreurs = [];
 
     if (mb_strlen($nom_jeu) < 2 || mb_strlen($nom_jeu) > 100) {
@@ -40,27 +40,31 @@ function ajouterJeuAction(PDO $pdo): void
     exit;
 }
 
-function obtenirJeu(PDO $pdo, int $id): ?array
+
+function confirmerSuppressionJeu(PDO $pdo, int $id): void
 {
-    $requete = $pdo->prepare(
-        'SELECT jeu_id, jeu_nom, jeu_desc, genre
-        FROM all_jeux
-        WHERE jeu_id = :jeu_id'
-    );
+    $jeu = obtenirJeu($pdo, $id);
 
-    $requete->execute(['jeu_id' => $jeu_id]);
-    $jeu = $requete->fetch();
+    if ($jeu === null) {
+        afficherErreur('Commentaire introuvable.', 404);
+        return;
+    }
 
-    return $jeu ?: null;
+    $titrePage = 'Confirmer la suppression';
+    require __DIR__ . '/../Vues/commentaires/confirmer-suppression.php';
 }
 
-function supprimerJeu(PDO $pdo, int $id): bool
+function supprimerJeuAction(PDO $pdo, int $id): void
 {
-    $requete = $pdo->prepare(
-        'DELETE FROM all_jeux WHERE jeu_id = :jeu_id'
-    );
+    $jeu = obtenirJeu($pdo, $id);
 
-    $requete->execute(['jeu_id' => $jeu_id]);
+    if ($jeu === null) {
+        afficherErreur('Commentaire introuvable.', 404);
+        return;
+    }
 
-    return $requete->rowCount() === 1;
+    supprimerJeu($pdo, $id);
+
+    header('Location: index.php?action=' . $jeu['jeu_id']);
+    exit;
 }
