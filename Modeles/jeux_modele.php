@@ -36,8 +36,9 @@ function ajouterJeu(
 ): int {
     $requete = $pdo->prepare(
         'INSERT INTO all_jeux (nom_jeu, genre, jeux_desc)
-        VALUES (:nomJeu, :genre :desc)'
+        VALUES (:nomJeu, :genre, :jeux_desc)' // Virgule ajoutée et :jeux_desc corrigé
     );
+
     $requete->execute([
         'nomJeu' => $nomJeu,
         'genre' => $genre,

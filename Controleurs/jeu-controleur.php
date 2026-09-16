@@ -51,7 +51,7 @@ function confirmerSuppressionJeu(PDO $pdo, int $id): void
     }
 
     $titrePage = 'Confirmer la suppression';
-    require __DIR__ . '/../Vues/commentaires/confirmer-suppression.php';
+    require __DIR__ . '/../Vues/jeux/confirmer-suppression.php';
 }
 
 function supprimerJeuAction(PDO $pdo, int $id): void
@@ -65,6 +65,6 @@ function supprimerJeuAction(PDO $pdo, int $id): void
 
     supprimerJeu($pdo, $id);
 
-    header('Location: index.php?action=' . $jeu['jeu_id']);
+    header('Location: index.php');
     exit;
 }

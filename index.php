@@ -53,7 +53,7 @@ try {
             ajouterJeuAction($pdo);
             break;
 
-        case "confirmer-suppresion":
+        case "confirmer-suppression":
             $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
             if ($id === false || $id === null) {

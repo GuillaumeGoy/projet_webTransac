@@ -4,11 +4,11 @@
 
 <p>
     Voulez-vous supprimer le jeu:
-    <strong><?= htmlspecialchars($jeu['jeu_nom'], ENT_QUOTES, 'UTF-8') ?></strong>?
+    <strong><?= htmlspecialchars($jeu['nom_jeu'], ENT_QUOTES, 'UTF-8') ?></strong>?
 </p>
 
 <blockquote>
-    <?= nl2br(htmlspecialchars($jeu['jeu_desc'], ENT_QUOTES, 'UTF-8')) ?>
+    <?= nl2br(htmlspecialchars($jeu['jeux_desc'], ENT_QUOTES, 'UTF-8')) ?>
 </blockquote>
 
 <form action="index.php?action=supprimer-jeu" method="post">
