@@ -2,6 +2,8 @@
 
 Un site de gestion d'équipe et de tournois d'esports qui permet de créer, gérer et s'inscrire à des tournois en équipe.
 
+Version: V3(chapitre-3)
+
 ## 🎯 Problème résolu
 
 Il n'existe actuellement aucun site majeur qui permet de centraliser, de visualiser et de gérer facilement les tournois d'esports ainsi que les joueurs au même endroit. Ce projet propose une solution clé en main pour simplifier cette gestion.
