@@ -1,4 +1,3 @@
-<?php ob_start(); ?>
 <?php $premierChampErreur = array_key_first($erreurs); ?>
 
 <h1>Ajouter un jeu</h1>
@@ -46,7 +45,3 @@
     <button type="submit">Ajouter</button>
     <a href="index.php">Annuler</a>
 </form>
-
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';

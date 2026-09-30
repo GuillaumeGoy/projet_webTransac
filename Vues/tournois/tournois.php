@@ -1,9 +1,8 @@
-<?php ob_start(); ?>
 <h1><?= htmlspecialchars($titrePage, ENT_QUOTES, 'utf-8') ?></h1>
 
 
 <p>
-    <a href="index.php?action=jeu-formulaire">
+    <a href="index.php?action=jeu-ajouter">
         Ajouter un jeu
     </a>
 </p>
@@ -14,7 +13,7 @@
     <?php foreach ($tournois as $tourn): ?>
         <tourn>
             <h2>
-                <a href="index.php?action=unTournois&id=<?= (int) $tourn['tournament_id'] ?>">
+                <a href="index.php?action=tournoi&id=<?= (int) $tourn['tournament_id'] ?>">
                     <?= htmlspecialchars($tourn['tour_name']) ?>
                 </a>
             </h2>
@@ -25,9 +24,3 @@
 <?php endif; ?>
 
 <?php require __DIR__ . '/../jeux/liste.php'; ?>
-
-
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';
-?>
