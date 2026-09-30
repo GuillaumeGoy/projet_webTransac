@@ -1,5 +1,3 @@
-<?php ob_start(); ?>
-
 <h1>Confirmer la suppression</h1>
 
 <p>
@@ -18,7 +16,3 @@
     <button type="submit">Confirmer la suppression</button>
     <a href="index.php">Annuler</a>
 </form>
-
-<?php
-$contenu = ob_get_clean();
-require __DIR__ . '/../gabarit.php';

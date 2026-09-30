@@ -2,92 +2,54 @@
 
 declare(strict_types=1);
 
-
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
 require_once __DIR__ . '/config/securite.php';
 require_once __DIR__ . '/config/db.php';
-require_once __DIR__ . '/Modeles/tournois_modele.php';
-require_once __DIR__ . '/Modeles/jeux_modele.php';
-require_once __DIR__ . '/Controleurs/topBar_controleur.php';
-require_once __DIR__ . '/Controleurs/tournois_controleur.php';
-require_once __DIR__ . '/Controleurs/unTournois_controleur.php';
-require_once __DIR__ . '/Controleurs/erreur_controleur.php';
-require_once __DIR__ . '/Controleurs/jeu-controleur.php';
+require_once __DIR__ . '/Modeles/Utilisateur.php';
+require_once __DIR__ . '/Modeles/Tournoi.php';
+require_once __DIR__ . '/Modeles/Jeu.php';
+require_once __DIR__ . '/Vues/Vue.php';
+require_once __DIR__ . '/Controleurs/ControleurUtilisateur.php';
+require_once __DIR__ . '/Controleurs/ControleurTournois.php';
+require_once __DIR__ . '/Controleurs/ControleurErreur.php';
+require_once __DIR__ . '/Controleurs/ControleurJeux.php';
+require_once __DIR__ . '/Routage/Routeur.php';
+require_once __DIR__ . '/Services/Authentification.php';
 
 
-demarrerSession();
-$action = $_GET['action'] ?? 'tournois';
+$tournoi = new Tournoi($pdo);
+$jeu = new Jeu($pdo);
+$authentification = new Authentification();
+$vue = new Vue($authentification);
+$utilisateurs = new Utilisateur($pdo);
+$controleurUtilisateur = new ControleurUtilisateur(
+    $utilisateurs,
+    $authentification,
+    $vue
+);
+$controleurErreur = new ControleurErreur($vue);
+$controleurTornois = new ControleurTournois($tournoi, $jeu, $vue, $controleurErreur);
+$controleurJeux = new ControleurJeux($tournoi, $jeu, $vue, $controleurErreur);
+$routeur = new Routeur($controleurTornois, $controleurJeux, $controleurErreur, $controleurUtilisateur);
+
+
 
 try {
-    require_once __DIR__ . '/config/db.php';
-
-    switch ($action) {
-        case 'unTournois':
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide', 400);
-                break;
-            }
-
-            afficherUnTournois($pdo, $id);
-            break;
-
-        case "tournois":
-            afficherTournois($pdo);
-            obtenirToutJeux($pdo);
-            break;
-
-        case "jeu-formulaire":
-            afficherFormulaireJeu($pdo);
-            break;
-
-        case "jeu-ajouter":
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                afficherErreur('Méthode non permise.', 405);
-                break;
-            }
-            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
-                afficherErreur('Requête refusée.', 403);
-                break;
-            }
-            ajouterJeuAction($pdo);
-            break;
-
-        case "confirmer-suppression":
-            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-            confirmerSuppressionJeu($pdo, $id);
-            break;
-
-        case "supprimer-jeu":
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                afficherErreur('Méthode non permise.', 405);
-                break;
-            }
-
-            if (!verifierJetonCsrf($_POST['jeton_csrf'] ?? null)) {
-                afficherErreur('Requête refusée.', 403);
-                break;
-            }
-
-            $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
-
-            if ($id === false || $id === null) {
-                afficherErreur('Identifiant invalide.', 400);
-                break;
-            }
-
-            supprimerJeuAction($pdo, $id);
-            break;
-
-        default:
-            afficherErreur('Page introuvable', 404);
-    }
+    $routeur->router();
 } catch (Throwable $exception) {
-    error_log($exception->getMessage());
-    afficherErreur('Une erreur empêche le traitment de la demande.');
+    $statut = in_array($exception->getCode(), [400, 403, 404, 405], true)
+        ? $exception->getCode()
+        : 500;
+    $message = $statut === 500
+        ? 'Une erreur empêche le traitement de la demande.'
+        : $exception->getMessage();
+
+    if ($statut === 500) {
+        error_log($exception->getMessage());
+    }
+
+    $controleurErreur->afficher($message, $statut);
 }

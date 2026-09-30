@@ -1,0 +1,9 @@
+<p><a href="index.php?action=tournois">Retour a la liste de tournois.</a></p>
+
+<tournois>
+    <h1><?= htmlspecialchars($tournois['tour_name'], ENT_QUOTES, 'UTF-8') ?></h1>
+    <p><strong><?= htmlspecialchars($tournois['location_name'], ENT_QUOTES, 'UTF-8') ?></strong></p>
+
+</tournois>
+
+<?php require __DIR__ . '/../jeux/liste.php'; ?>
