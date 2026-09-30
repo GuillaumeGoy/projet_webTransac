@@ -54,4 +54,54 @@ class ControleurUtilisateur
         header('Location: index.php?action=tournois');
         exit;
     }
+
+    public function creationCompte(?string $erreur = null): void
+    {
+        $this->vue->afficher(
+            'users/creation',
+            compact('erreur'),
+            'Creation'
+        );
+    }
+
+
+    public function ajouter(): void
+    {
+
+        $identifiant = trim((string) ($_POST['identifiant'] ?? ''));
+        $password = (string) ($_POST['mot_de_passe'] ?? '');
+        $password_conf = (string) ($_POST['confirmation_mot_de_passe'] ?? '');
+
+
+        if ($identifiant === '' || $password === '') {
+            $this->creationCompte('Tous les champs obligatoires doivent être remplis.');
+            return;
+        }
+
+        if ($password !== $password_conf) {
+            $this->creationCompte('Les deux mots de passe ne correspondent pas.');
+            return;
+        }
+
+        if (strlen($password) < 8) {
+            $this->creationCompte('Le mot de passe doit contenir au moins 8 caractères.');
+            return;
+        }
+
+
+        if ($this->utilisateurs->trouverParIdentifiant($identifiant) !== null) {
+            $this->creationCompte("L'identifiant est déjà utilisé.");
+            return;
+        }
+
+
+        $passwordHache = password_hash($password, PASSWORD_DEFAULT);
+
+
+        $this->utilisateurs->creationCompte($identifiant, $passwordHache);
+
+
+        header('Location: index.php?action=connexion');
+        exit;
+    }
 }

@@ -20,6 +20,7 @@
             </form>
         <?php else: ?>
             <a href="index.php?action=connexion">Connexion</a>
+            <a href="index.php?action=creationPage">Creation de compte</a>
         <?php endif; ?>
 
         <?= $contenu ?>

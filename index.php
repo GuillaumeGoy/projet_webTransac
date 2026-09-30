@@ -19,6 +19,7 @@ require_once __DIR__ . '/Controleurs/ControleurJeux.php';
 require_once __DIR__ . '/Routage/Routeur.php';
 require_once __DIR__ . '/Services/Authentification.php';
 
+
 $tournoi = new Tournoi($pdo);
 $jeu = new Jeu($pdo);
 $authentification = new Authentification();

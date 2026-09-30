@@ -58,6 +58,13 @@ class Routeur
                 $this->controleurUtilisateur->deconnecter();
                 break;
 
+            case 'creationPage':
+                $this->controleurUtilisateur->creationCompte();
+                break;
+
+            case 'inscription-enregistrer':
+                $this->controleurUtilisateur->ajouter();
+                break;
 
             default:
                 $this->controleurErreur->afficher('Page introuvable', 404);
@@ -78,13 +85,12 @@ class Routeur
 
     private function exigerEcriture($jeton): void
     {
-        /* if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             throw new RuntimeException('Méthode non permise.', 405);
         }
 
         if (!verifierJetonCsrf($jeton)) {
             throw new RuntimeException('Requete refusee.', 403);
         }
-            */
     }
 }

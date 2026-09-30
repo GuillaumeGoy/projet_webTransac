@@ -17,4 +17,17 @@ class Utilisateur extends Modele
 
         return $user ?: null;
     }
+
+
+    public function creationCompte(string $username, string $passwordHache): void
+    {
+        $this->executer(
+            'INSERT INTO user (username, password) 
+             VALUES (:username, :password)',
+            [
+                'username' => $username,
+                'password' => $passwordHache
+            ]
+        );
+    }
 }

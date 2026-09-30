@@ -6,7 +6,7 @@ class ControleurErreur
 {
     private $vue;
 
-    public function __contruct(Vue $vue)
+    public function __construct(Vue $vue)
     {
         $this->vue = $vue;
     }
