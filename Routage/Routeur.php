@@ -7,15 +7,18 @@ class Routeur
     private $controleurTournois;
     private $controleurJeux;
     private $controleurErreur;
+    private $controleurUtilisateur;
 
     public function __construct(
         ControleurTournois $controleurTournois,
         ControleurJeux $controleurJeux,
-        ControleurErreur $controleurErreur
+        ControleurErreur $controleurErreur,
+        ControleurUtilisateur $controleurUtilisateur,
     ) {
         $this->controleurTournois = $controleurTournois;
         $this->controleurJeux = $controleurJeux;
         $this->controleurErreur = $controleurErreur;
+        $this->controleurUtilisateur = $controleurUtilisateur;
     }
 
     public function router(): void
@@ -40,6 +43,21 @@ class Routeur
                 $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
                 $this->controleurJeux->supprimerJeuAction($this->lireIdGet());
                 break;
+
+            case 'connexion':
+                $this->controleurUtilisateur->connexion();
+                break;
+
+            case 'authentifier':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurUtilisateur->authentifier($_POST);
+                break;
+
+            case 'deconnexion':
+                $this->exigerEcriture($_POST['jeton_csrf'] ?? null);
+                $this->controleurUtilisateur->deconnecter();
+                break;
+
 
             default:
                 $this->controleurErreur->afficher('Page introuvable', 404);
