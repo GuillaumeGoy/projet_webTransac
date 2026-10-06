@@ -1,3 +1,0 @@
-INSERT INTO `genre` (`genre_id`, `genre_name`) VALUES (NULL, 'Hero Shooter'), (NULL, 'Shooter'), (NULL,'MOBA');
-
-INSERT INTO `games` (`game_id`, `game_name`, `genre`) VALUES (NULL, '1.Overwatch', '1'), (NULL, '2. Marvel Rivals', '1'), (NULL, '3. Call of Duty', '2'), (NULL, '4. Heroes of the storm', '3'), (NULL, '5. League of Leagend', '3'), (NULL, '6. Gundam Risingorwtv', '1'), (NULL, 'Battlefield', '2'), (NULL, 'DOTA 2', '3'), (NULL, 'JeuxJean', '3'), (NULL, 'LeDixJeux', '2');

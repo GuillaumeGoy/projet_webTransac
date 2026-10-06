@@ -1,65 +1,78 @@
-# projet_webTransac
+# Tournament Management Platform
 
-Un site de gestion d'équipe et de tournois d'esports qui permet de créer, gérer et s'inscrire à des tournois en équipe.
+A web application designed to manage tournaments, games, and players built on a containerized backend.
 
-Version: V3(chapitre-3)
+## Architecture
 
-## 🎯 Problème résolu
+This application manages relationship structures through a dedicated pivot system architecture:
 
-Il n'existe actuellement aucun site majeur qui permet de centraliser, de visualiser et de gérer facilement les tournois d'esports ainsi que les joueurs au même endroit. Ce projet propose une solution clé en main pour simplifier cette gestion.
+- **Tournaments (`tournois`)** represent individual event venues.
+- **Games (`jeus`)** exist independently and attach to tournaments via an intermediary pivot collection.
+- **Players** are registered users associated with a specific tournament instance through a separate join table.
 
-## 💻 Logiciels Requis
+---
 
-- **XAMPP** (Incluant Apache, PHP et MariaDB/MySQL)
+## Prerequisites
 
-## 🚀 Guide de Démarrage
+Before starting, ensure your system has the following dependencies installed:
 
-Suivez ces étapes pour installer et lancer le projet localement :
+- Docker
+- Docker Compose
 
-### 1. Configuration du Serveur Apache
+---
 
-Ajustez la configuration de votre serveur Apache pour pointer vers le répertoire du projet.
+## Local Development Setup
 
-1. Ouvrez le fichier de configuration d'Apache (`httpd.conf` ou `httpd-vhosts.conf`).
-2. Modifiez ou ajoutez les lignes suivantes en remplaçant `"YourPath/website"` par le chemin réel vers votre dossier de projet :
+Follow these steps sequentially to build containers, generate configuration values, and run your migration schemas.
 
-```apache
-Alias /website "YourPath/website"
-DocumentRoot "YourPath/website"
+### 1. Environment Configuration
 
-<Directory "YourPath/website">
-    # Options possibles pour la directive Options
-    Options Indexes FollowSymLinks ExecCGI Includes
+Duplicate the configuration boilerplate template to build your default `.env` profile:
 
-    # Permet l'utilisation des fichiers .htaccess
-    AllowOverride All
-
-    # Contrôle l'accès au serveur
-    Require all granted
-</Directory>
+```bash
+cp .env.example .env
 ```
 
-### 2. Configuration des Variables d'Environnement
+### 2. Build and Start the Stack
 
-Ajoutez les variables d'environnement suivantes à votre configuration Apache (généralement à l'intérieur du bloc `<Directory>` ci-dessus ou dans votre fichier de configuration global) pour lier l'application à la base de données :
+Spin up the decoupled environment services (Apache, Composer, MySQL PHP engine) in detached mode:
 
-```apache
-SetEnv DB_HOST "localhost"
-SetEnv DB_PORT "3306"
-SetEnv DB_DATABASE "EsportMan"
-SetEnv DB_USERNAME "mysql"
-SetEnv DB_PASSWORD "your_password"
+```bash
+docker compose up -d --build
 ```
 
-_N'oubliez pas de remplacer `your_password` par votre mot de passe de base de données._
+### 3. Dependency Management
 
-### 3. Préparation de la Base de Données
+Install the necessary package frameworks securely inside your app container:
 
-1. Lancez **MySQL/MariaDB** via le panneau de contrôle XAMPP.
-2. Accédez à votre outil de gestion (ex: phpMyAdmin).
-3. Importez le schéma initial situé dans le dossier du projet : `/database/Schema.sql`.
+```bash
+docker compose exec app composer install
+```
 
-### 4. Accès au Site
+### 4. Application Key Token Setup
 
-Une fois le serveur Apache et MySQL démarrés, ouvrez votre navigateur et accédez à l'URL suivante :
-👉 [http://localhost/website/](http://localhost/website/)
+Generate your application's unique hashing and encryption cryptographic key. This resolves MissingAppKeyException block errors:
+
+```bash
+docker compose exec app php artisan key:generate
+```
+
+### 5. Build Database Tables
+
+Execute the structural table definitions. If running this for the first time or clearing structural schema conflicts (Base table already exists), use the fresh command to wipe the schema state clean:
+
+```bash
+docker compose exec app php artisan migrate:fresh
+```
+
+---
+
+## Utility Command Reference
+
+Frequently used Docker Compose and Artisan execution aliases for this environment stack:
+
+- **Stop environment services:** `docker compose down`
+- **Restart environment services:** `docker compose restart`
+- **Clear application configurations cache:** `docker compose exec app php artisan config:clear`
+- **Clear global cache storage engine:** `docker compose exec app php artisan cache:clear`
+- **Generate a new schema file component:** `docker compose exec app
