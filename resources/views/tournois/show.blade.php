@@ -1,0 +1,22 @@
+<tournoi>
+    <h1>{{$tournoi->tour_name}}</h1>
+    <p> Createur/Sponsor du tournoi: {{$tournoi->user->name}}</p>
+    <p>Location : {{ $tournoi->location_name}}</p>
+</tournoi>
+
+<h2>Teams</h2>
+@forelse($tournoi->teams as $team)
+<tournoi>
+    <h3>{{$team->name}}</h3>
+
+</tournoi>
+@empty
+<p>Aucune equipe rajoute.</p>
+@endforelse
+
+<p><a href="{{ route('tournois.edit', $tournoi) }}">Modifier</a></p>
+<form method="post" action="{{ route('tournois.destroy', $tournoi) }}">
+    @csrf
+    @method('DELETE')
+    <button type="submit">Supprimer</button>
+</form>

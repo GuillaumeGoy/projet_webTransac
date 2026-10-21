@@ -67,6 +67,12 @@ docker compose exec app php artisan migrate:fresh
 
 ---
 
+### 6. Seed the Database. 
+
+```bash
+docker compose exec app php artisan migrate:fresh --seed
+```
+
 ## Utility Command Reference
 
 Frequently used Docker Compose and Artisan execution aliases for this environment stack:
