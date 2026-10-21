@@ -12,9 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tournois', function (Blueprint $table) {
+
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('tour_name')->index();
             $table->string("location_name");
+            $table->string("json_Location");
+            $table->boolean("locked");
             $table->timestamps();
         });
     }

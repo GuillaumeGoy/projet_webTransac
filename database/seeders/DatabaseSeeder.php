@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Tournoi;
+use App\Models\Team;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +17,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+
+        $user = User::factory()->create([
+            'name' => 'Admin du site',
+            'email' => 'admin@example.test',
         ]);
+
+        Tournoi::factory()
+            ->count(12)
+            ->has(Team::factory()->count(2))
+            ->create();
+
+
+        Tournoi::factory()->noStarted()->create(['user_id' => $user->id]);
     }
 }
