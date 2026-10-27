@@ -7,6 +7,11 @@
     <p>Location : {{ $tournoi->location_name}}</p>
 </tournoi>
 
+@if ($tournoi->image_path)
+<img src="{{ Storage::disk('public')->url($tournoi->image_path) }}"
+    alt="{{ $tournoi->tour_name}}">
+@endif
+
 <h2>Teams</h2>
 @forelse($tournoi->teams as $team)
 <tournoi>
@@ -16,6 +21,8 @@
 @empty
 <p>Aucune equipe rajoute.</p>
 @endforelse
+
+<p><a href=" {{route('tournois.edit', $tournoi)}}">Edit tournois</a></p>
 
 <p><a href="{{ route('tournois.edit', $tournoi) }}">Modifier</a></p>
 <form method="post" action="{{ route('tournois.destroy', $tournoi) }}">

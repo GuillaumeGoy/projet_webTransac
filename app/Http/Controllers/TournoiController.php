@@ -8,6 +8,8 @@ use App\Models\User;
 use Illuminate\Contracts\View\View;
 use App\Http\Requests\EnregistrerTournoiRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class TournoiController extends Controller
 {
@@ -41,10 +43,22 @@ class TournoiController extends Controller
     {
         $user = User::query()->firstOrFail();
 
-        $tournoi = Tournoi::create([
-            ...$request->validated(),
-            'user_id' => $user->id,
-        ]);
+        $data = $request->safe()->except('image');
+        $path = $request->file('image')?->store('tournois', 'public');
+
+        try {
+            $tournoi = Tournoi::create([
+                ...$data,
+                'image_path' => $path,
+                'user_id' => $user->id,
+            ]);
+        } catch (Throwable $exception) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $exception;
+        }
+
 
         return redirect()->route('tournois.show', $tournoi)
             ->with('status', 'Tournoi créé.');
