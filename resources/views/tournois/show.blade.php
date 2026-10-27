@@ -1,3 +1,6 @@
+<temp_bar>
+    <p><a href="{{route('tournois.index')}}">Retourner a la liste des tournois</a></p>
+</temp_bar>
 <tournoi>
     <h1>{{$tournoi->tour_name}}</h1>
     <p> Createur/Sponsor du tournoi: {{$tournoi->user->name}}</p>
