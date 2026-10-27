@@ -88,13 +88,29 @@ class TournoiController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(EnregistrerTournoiRequest $request, Tournoi $tournoi): RedirectResponse
+    public function update(EnregistrerTournoiRequest $request, Tournoi $tournoi)
     {
         //
-        $tournoi->update($request->validated());
+        $data = $request->safe()->except('image');
+        $newPath = $request->file('image')?->store('tournois', 'public');
+        $oldPath = $tournoi->image_path;
 
-        return redirect()->route('tournois.show', $tournoi)
-            ->with('status', 'Tournoi Modifie.');
+        try {
+            $tournoi->update([
+                ...$data,
+                ...($newPath ? ['image_path' => $newPath] : []),
+            ]);
+        } catch (Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+            throw $exception;
+        }
+
+
+        if ($newPath && $oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
     }
 
     /**
