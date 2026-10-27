@@ -1,10 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Tournois Disponible')
+@section('title', 'Tournois')
+@section('index_intro')
 <h1>Tournois En Cour ou prochain</h1>
 <creation>
     <h2><a href="{{route('tournois.create')}}">Rajouter un tournois</a></h2>
 
 </creation>
+@endsection
 @section('content')
 <h1>Tournois Disponible</h1>
 <label for="search">{{ __('interface.search') }}</label>
@@ -18,6 +20,7 @@
 <ul id="search-results"></ul>
 @endsection
 
+@section('all_index')
 @forelse($tournois as $tournoi)
 <tournoi>
     <h2><a href="{{route('tournois.show',$tournoi)}}">{{$tournoi->tour_name}}</a></h2>
@@ -28,6 +31,7 @@
 @endforelse
 
 {{$tournois->links()}}
+@endsection
 @push('scripts')
 <script src="{{ asset('js/recherche.js') }}" defer></script>
 @endpush

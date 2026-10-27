@@ -90,9 +90,8 @@ class TournoiController extends Controller
      */
     public function update(EnregistrerTournoiRequest $request, Tournoi $tournoi)
     {
-        //
         $data = $request->safe()->except('image');
-        $newPath = $request->file('image')?->store('tournois', 'public');
+        $newPath = $request->file('image')?->store('articles', 'public');
         $oldPath = $tournoi->image_path;
 
         try {
@@ -106,7 +105,6 @@ class TournoiController extends Controller
             }
             throw $exception;
         }
-
 
         if ($newPath && $oldPath) {
             Storage::disk('public')->delete($oldPath);

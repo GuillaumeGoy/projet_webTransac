@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('tour_name')->index();
             $table->string("location_name");
-            $table->boolean("locked");
+            $table->boolean("locked")->default(False);
             $table->timestamps();
         });
     }
