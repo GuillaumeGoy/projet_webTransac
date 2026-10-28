@@ -109,6 +109,8 @@ class TournoiController extends Controller
         if ($newPath && $oldPath) {
             Storage::disk('public')->delete($oldPath);
         }
+        return redirect()->route('tournois.show', $tournoi)
+            ->with('status', 'Tournoi updated.');
     }
 
     /**
@@ -121,5 +123,25 @@ class TournoiController extends Controller
 
         return redirect()->route('tournois.index')
             ->with('status', "tournoi supprime");
+    }
+
+    //Delete image
+    public function imageRemove(Tournoi $tournoi)
+    {
+
+        $oldPath = $tournoi->image_path;
+
+        try {
+            $tournoi->update([
+                'image_path' => null
+            ]);
+        } catch (Throwable $exception) {
+            throw $exception;
+        }
+
+
+        Storage::disk('public')->delete($oldPath);
+        return redirect()->route('tournois.show', $tournoi)
+            ->with('status', 'image removed.');
     }
 }

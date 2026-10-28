@@ -8,6 +8,9 @@ use App\Http\Controllers\RechercheTournoiController;
 
 Route::get('/recherche/tournois', RechercheTournoiController::class)
     ->name('recherche.tournois');
+
+Route::delete('/tournois/{tournoi}/image', [TournoiController::class, 'imageRemove'])
+    ->name('tournois.imageRemove');
 Route::resource("tournois", TournoiController::class);
 
 Route::post('/langue', function (Request $request) {

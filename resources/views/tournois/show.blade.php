@@ -8,8 +8,16 @@
 </tournoi>
 
 @if ($tournoi->image_path)
-<img src="{{ Storage::disk('public')->url($tournoi->image_path) }}"
-    alt="{{ $tournoi->tour_name}}">
+@if ($tournoi->image_path)
+<img src="{{ Storage::disk('public')->url($tournoi->image_path) }}" alt="{{ $tournoi->tour_name }}">
+
+<form method="POST" action="{{ route('tournois.imageRemove', $tournoi) }}">
+    @csrf
+    @method('DELETE')
+    <button type="submit" onclick="return confirm('Are you sure you want to delete this image?')">🗑️</button>
+</form>
+@endif
+
 @endif
 
 <h2>Teams</h2>

@@ -20,6 +20,6 @@ class SetLocale
         $locale = $request->session()->get('locale', config('app.locale'));
         App::setLocale(in_array($locale, ['fr', 'en'], true) ? $locale : 'fr');
 
-        return $next($request);
+        return $next($request);;
     }
 }

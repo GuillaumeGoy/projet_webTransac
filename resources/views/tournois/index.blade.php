@@ -11,7 +11,7 @@
 <h1>Tournois Disponible</h1>
 <label for="search">{{ __('interface.search') }}</label>
 <input id="search" type="search" autocomplete="off"
-    data-search-url="{{route('recherche.tournois')}}"
+    data-search-url="{{ route('recherche.tournois') }}"
     data-searching="{{ __('interface.searching') }}"
     data-empty="{{ __('interface.no_results') }}"
     data-count="{{ __('interface.results') }}"
