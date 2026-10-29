@@ -26,6 +26,8 @@ class EnregistrerTournoiRequest extends FormRequest
             //
             'tour_name' => ['required', 'string', 'max:120'],
             'location_name' => ['required', 'string', 'max:40'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+
         ];
     }
 }

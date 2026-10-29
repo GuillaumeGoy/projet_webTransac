@@ -8,6 +8,8 @@ use App\Models\User;
 use Illuminate\Contracts\View\View;
 use App\Http\Requests\EnregistrerTournoiRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class TournoiController extends Controller
 {
@@ -41,10 +43,22 @@ class TournoiController extends Controller
     {
         $user = User::query()->firstOrFail();
 
-        $tournoi = Tournoi::create([
-            ...$request->validated(),
-            'user_id' => $user->id,
-        ]);
+        $data = $request->safe()->except('image');
+        $path = $request->file('image')?->store('tournois', 'public');
+
+        try {
+            $tournoi = Tournoi::create([
+                ...$data,
+                'image_path' => $path,
+                'user_id' => $user->id,
+            ]);
+        } catch (Throwable $exception) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $exception;
+        }
+
 
         return redirect()->route('tournois.show', $tournoi)
             ->with('status', 'Tournoi créé.');
@@ -74,13 +88,29 @@ class TournoiController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(EnregistrerTournoiRequest $request, Tournoi $tournoi): RedirectResponse
+    public function update(EnregistrerTournoiRequest $request, Tournoi $tournoi)
     {
-        //
-        $tournoi->update($request->validated());
+        $data = $request->safe()->except('image');
+        $newPath = $request->file('image')?->store('articles', 'public');
+        $oldPath = $tournoi->image_path;
 
+        try {
+            $tournoi->update([
+                ...$data,
+                ...($newPath ? ['image_path' => $newPath] : []),
+            ]);
+        } catch (Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+            throw $exception;
+        }
+
+        if ($newPath && $oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
         return redirect()->route('tournois.show', $tournoi)
-            ->with('status', 'Tournoi Modifie.');
+            ->with('status', 'Tournoi updated.');
     }
 
     /**
@@ -93,5 +123,25 @@ class TournoiController extends Controller
 
         return redirect()->route('tournois.index')
             ->with('status', "tournoi supprime");
+    }
+
+    //Delete image
+    public function imageRemove(Tournoi $tournoi)
+    {
+
+        $oldPath = $tournoi->image_path;
+
+        try {
+            $tournoi->update([
+                'image_path' => null
+            ]);
+        } catch (Throwable $exception) {
+            throw $exception;
+        }
+
+
+        Storage::disk('public')->delete($oldPath);
+        return redirect()->route('tournois.show', $tournoi)
+            ->with('status', 'image removed.');
     }
 }
