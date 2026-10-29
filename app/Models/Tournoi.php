@@ -13,7 +13,7 @@ class Tournoi extends Model
     //
     use HasFactory;
 
-    protected $fillable = ['tour_id', 'user_id', 'tour_name', 'location_name', 'json_location', 'locked'];
+    protected $fillable = ['tour_id', 'user_id', 'tour_name', 'location_name', 'image_path', 'locked'];
 
     public function user(): BelongsTo // Changed from protected to public
     {

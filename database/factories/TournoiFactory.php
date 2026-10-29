@@ -24,7 +24,6 @@ class TournoiFactory extends Factory
             'user_id' => User::factory(),
             'tour_name' => fake()->sentence(6),
             'location_name' => fake()->sentence(3),
-            'json_location' => 'tournaments/' . fake()->uuid() . '.json',
             'locked' => fake()->boolean
         ];
     }
