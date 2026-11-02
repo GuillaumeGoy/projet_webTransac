@@ -20,9 +20,26 @@
             </select>
             <button type="submit">Appliquer</button>
         </form>
+        <a href="{{ route('tournois.index')}}">Acceuil</a>
+        @auth
+        <form method="post" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Se déconnecter</button>
+        </form>
+        @else
+        <a href="{{ route('login') }}">Connexion</a>
+        <a href="{{ route('register') }}">Inscription</a>
+        @endauth
+
+        <a href="{{ route('account.show')}}">Tournois du user</a>
+        @if (auth()->user()?->role === \App\Models\User::ROLE_MOD)
+        <a href="{{ route('admin.index') }}">Administration</a>
+        @endif
+
         @yield('index_intro')
         @yield('content')
         @yield('all_index')
+
     </main>
 </body>
 

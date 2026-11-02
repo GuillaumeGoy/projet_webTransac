@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Tournoi;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use App\Http\Requests\EnregistrerTournoiRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 class TournoiController extends Controller
@@ -41,7 +41,7 @@ class TournoiController extends Controller
 
     public function store(EnregistrerTournoiRequest $request): RedirectResponse
     {
-        $user = User::query()->firstOrFail();
+
 
         $data = $request->safe()->except('image');
         $path = $request->file('image')?->store('tournois', 'public');
@@ -50,7 +50,7 @@ class TournoiController extends Controller
             $tournoi = Tournoi::create([
                 ...$data,
                 'image_path' => $path,
-                'user_id' => $user->id,
+                'user_id' => $request->user()->id,
             ]);
         } catch (Throwable $exception) {
             if ($path) {
@@ -81,7 +81,8 @@ class TournoiController extends Controller
      */
     public function edit(Tournoi $tournoi): View
     {
-        //
+        Gate::authorize('update', $tournoi);
+
         return view('tournois.edit', compact('tournoi'));
     }
 
@@ -90,8 +91,10 @@ class TournoiController extends Controller
      */
     public function update(EnregistrerTournoiRequest $request, Tournoi $tournoi)
     {
+        Gate::authorize('update', $tournoi);
+
         $data = $request->safe()->except('image');
-        $newPath = $request->file('image')?->store('articles', 'public');
+        $newPath = $request->file('image')?->store('tournois', 'public');
         $oldPath = $tournoi->image_path;
 
         try {
@@ -118,8 +121,11 @@ class TournoiController extends Controller
      */
     public function destroy(Tournoi $tournoi): RedirectResponse
     {
-        //
-        $tournoi->imageRemove();
+        Gate::authorize('delete', $tournoi);
+
+        if ($tournoi->image_path) {
+            Storage::disk('public')->delete($tournoi->image_path);
+        }
         $tournoi->delete();
 
         return redirect()->route('tournois.index')
@@ -129,6 +135,8 @@ class TournoiController extends Controller
     //Delete image
     public function imageRemove(Tournoi $tournoi)
     {
+        Gate::authorize('update', $tournoi);
+
 
         $oldPath = $tournoi->image_path;
 

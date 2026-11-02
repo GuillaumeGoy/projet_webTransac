@@ -7,17 +7,23 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+    public const ROLE_MEMBER = 'member';
+    public const ROLE_MOD = 'mod';
 
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
+     * 
      */
+
+
     protected $fillable = [
         'name',
         'email',
@@ -45,5 +51,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function tournois(): HasMany
+    {
+        return $this->hasMany(Tournoi::class);
     }
 }
