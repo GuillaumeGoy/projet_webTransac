@@ -30,11 +30,15 @@
 <p>Aucune equipe rajoute.</p>
 @endforelse
 
+@can('update',$tournoi)
 <p><a href=" {{route('tournois.edit', $tournoi)}}">Edit tournois</a></p>
 
 <p><a href="{{ route('tournois.edit', $tournoi) }}">Modifier</a></p>
+@endcan
+@can('delete',$tournoi)
 <form method="post" action="{{ route('tournois.destroy', $tournoi) }}">
     @csrf
     @method('DELETE')
     <button type="submit">Supprimer</button>
 </form>
+@endcan
