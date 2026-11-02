@@ -119,6 +119,7 @@ class TournoiController extends Controller
     public function destroy(Tournoi $tournoi): RedirectResponse
     {
         //
+        $tournoi->imageRemove();
         $tournoi->delete();
 
         return redirect()->route('tournois.index')
