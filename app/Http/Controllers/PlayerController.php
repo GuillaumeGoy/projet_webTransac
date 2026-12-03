@@ -15,7 +15,9 @@ class PlayerController extends Controller
      */
     public function index()
     {
-        //
+        $players = Player::with(['team', 'user'])->lastest()->get();
+
+        return view('players.index', compact('players'));
     }
 
     /**
@@ -23,7 +25,10 @@ class PlayerController extends Controller
      */
     public function create()
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'teams_id' => ['nullable', 'exists:teams,id'],
+        ]);
     }
 
     /**
