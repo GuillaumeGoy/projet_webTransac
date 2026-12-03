@@ -7,6 +7,7 @@ use App\Http\Requests\EnregistrerPlayerApiRequest;
 use App\Http\Resources\PlayerResource;
 use App\Models\Player;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 class PlayerController extends Controller
@@ -48,7 +49,7 @@ class PlayerController extends Controller
      */
     public function show(Player $player): PlayerResource
     {
-        abort_if(!$player->name, 404);
+        abort_if(!$player->team_id, 404);
 
         return new PlayerResource($player->load('user:id,name'));
     }
@@ -56,16 +57,24 @@ class PlayerController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(EnregistrerPlayerApiRequest $request, Player $player)
     {
-        //
+        $player->update($request->validated());
+
+        return new PlayerResource($player->load('user:id,name'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Player $player)
     {
-        //
+
+
+        Gate::authorize('delete', $player);
+
+        $player->delete();
+
+        return response()->noContent();
     }
 }
