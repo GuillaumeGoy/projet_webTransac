@@ -22,3 +22,25 @@ img {
 a {
     color: #075d89;
 }
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid #075d89;
+    border-radius: 4px;
+    color: #075d89;
+    text-decoration: none;
+}
+.button:hover {
+    background: #075d89;
+    color: #fff;
+}
+#search {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+}

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\EnregistrerPlayerApiRequest;
 use App\Http\Resources\PlayerResource;
 use App\Models\Player;
 use Illuminate\Http\Request;
+use Throwable;
 
 class PlayerController extends Controller
 {
@@ -23,9 +25,22 @@ class PlayerController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(EnregistrerPlayerApiRequest $request)
     {
-        //
+        $data = $request->safe();
+
+        try {
+            $player = $request->user()->player()->create([
+                ...$data,
+
+            ]);
+        } catch (Throwable $exception) {
+            throw $exception;
+        }
+
+        return (new PlayerResource($player->load('user:id,name')))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
@@ -33,7 +48,7 @@ class PlayerController extends Controller
      */
     public function show(Player $player): PlayerResource
     {
-        abort_if(!$player->team_id, 404);
+        abort_if(!$player->name, 404);
 
         return new PlayerResource($player->load('user:id,name'));
     }

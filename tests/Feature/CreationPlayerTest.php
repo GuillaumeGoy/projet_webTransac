@@ -121,6 +121,16 @@ class CreationPlayerTest extends TestCase
             ->assertSee(route('players.create'));
     }
 
+    public function test_l_index_des_tournois_lie_vers_l_index_des_joueurs(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+
+        $this->actingAs($user)
+            ->get(route('tournois.index'))
+            ->assertOk()
+            ->assertSee('href="' . route('players.index') . '"', false);
+    }
+
     public function test_l_index_des_joueurs_est_affiche(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);

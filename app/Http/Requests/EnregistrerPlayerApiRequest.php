@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Player;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -12,7 +14,11 @@ class EnregistrerPlayerApiRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        if ($this->isMethod('post')) {
+            return Gate::allows('create', Player::class);
+        }
+
+        return Gate::allows('update', $this->route('player'));
     }
 
     /**
@@ -22,8 +28,12 @@ class EnregistrerPlayerApiRequest extends FormRequest
      */
     public function rules(): array
     {
+        $presence = $this->isMethod('post') ? 'required' : 'sometimes';
+
         return [
-            //
+            'name' => [$presence, 'string', 'max:120'],
+            'team_id' => ['sometimes', 'nullable', 'int', 'max:200'],
+            'user_id' => [$presence, 'int', 'max:200'],
         ];
     }
 }

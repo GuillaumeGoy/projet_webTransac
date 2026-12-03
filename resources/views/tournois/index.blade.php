@@ -2,17 +2,16 @@
 @section('title', 'Tournois')
 @section('index_intro')
 <h1>Tournois En Cour ou prochain</h1>
-@auth
-<creation>
-    <h2><a href="{{route('tournois.create')}}">Rajouter un tournois</a></h2>
-    <h2><a href="{{route('players.create')}}">Rajouter un joueur</a></h2>
-</creation>
-@endauth
+<nav class="actions">
+    <a class="button" href="{{ route('players.index') }}">Voir les joueurs</a>
+    @auth
+    <a class="button" href="{{route('tournois.create')}}">Rajouter un tournois</a>
+    <a class="button" href="{{route('players.create')}}">Rajouter un joueur</a>
+    @endauth
+</nav>
 @endsection
 
 @section('content')
-<h1>Tournois Disponible</h1>
-
 <label for="search">{{ __('interface.search') }}</label>
 <input id="search" type="search" autocomplete="off"
     data-search-url="{{ route('recherche.tournois') }}"
@@ -26,10 +25,10 @@
 
 <div id="all-index-container">
     @forelse($tournois as $tournoi)
-    <tournoi>
+    <article>
         <h2><a href="{{route('tournois.show',$tournoi)}}">{{$tournoi->tour_name}}</a></h2>
         <p>Createur du Tournoi: {{$tournoi->user->name}}</p>
-    </tournoi>
+    </article>
     @empty
     <p>Aucun Tournoi trouve</p>
     @endforelse
