@@ -13,13 +13,13 @@ class Player extends Model
     //
     use HasFactory;
 
-    protected $fillable = ['name', 'user_id', 'team_id'];
+    protected $fillable = ['name', 'user_id', 'teams_id'];
 
     public function user(): BelongsTo // Changed from protected to public
     {
         return $this->belongsTo(User::class);
     }
-    public function teams(): BelongsTo
+    public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class, 'teams_id');
     }

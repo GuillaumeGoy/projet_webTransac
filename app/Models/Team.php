@@ -12,7 +12,7 @@ class Team extends Model
     //
     use HasFactory;
 
-    protected $fillable = ['team_id', "team_name", "tournois_id"];
+    protected $fillable = ['name', 'tournois_id'];
 
     public function tournoi(): BelongsTo
     {
