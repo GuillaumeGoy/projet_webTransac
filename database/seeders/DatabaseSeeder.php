@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Player;
 use App\Models\User;
 use App\Models\Tournoi;
 use App\Models\Team;
@@ -26,7 +27,7 @@ class DatabaseSeeder extends Seeder
 
         Tournoi::factory()
             ->count(12)
-            ->has(Team::factory()->count(2))
+            ->has(Team::factory()->count(2)->has(Player::factory()->count(5)))
             ->create();
 
 

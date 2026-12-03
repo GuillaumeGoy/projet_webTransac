@@ -57,4 +57,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Tournoi::class);
     }
+
+    public function players(): HasMany
+    {
+        return $this->hasMany(Player::class);
+    }
 }
