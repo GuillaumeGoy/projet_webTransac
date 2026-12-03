@@ -14,7 +14,8 @@ class PlayerController extends Controller
      */
     public function index()
     {
-        $players = Player::all();
+        $players = Player::query()
+            ->paginate(10);
 
         return PlayerResource::collection($players);
     }
@@ -30,9 +31,11 @@ class PlayerController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Player $player): PlayerResource
     {
-        //
+        abort_if(!$player->team_id, 404);
+
+        return new PlayerResource($player->load('user:id,name'));
     }
 
     /**

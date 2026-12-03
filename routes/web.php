@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\TournoiController;
+use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\RechercheTournoiController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\AuthController;
@@ -43,6 +44,10 @@ Route::get('/recherche/tournois', RechercheTournoiController::class)
 Route::delete('/tournois/{tournoi}/image', [TournoiController::class, 'imageRemove'])
     ->name('tournois.imageRemove');
 Route::resource("tournois", TournoiController::class)
+    ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
+
+//Joueurs Routes
+Route::resource("players", PlayerController::class)
     ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
 
 //Language MiddleWare

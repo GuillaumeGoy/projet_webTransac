@@ -5,6 +5,7 @@
 @auth
 <creation>
     <h2><a href="{{route('tournois.create')}}">Rajouter un tournois</a></h2>
+    <h2><a href="{{route('players.create')}}">Rajouter un joueur</a></h2>
 </creation>
 @endauth
 @endsection
