@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\TournoiController;
 use App\Http\Controllers\PlayerController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\RechercheTournoiController;
 use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\AuthController;
@@ -49,6 +50,16 @@ Route::resource("tournois", TournoiController::class)
 //Joueurs Routes
 Route::resource("players", PlayerController::class)
     ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
+
+//Equipes Routes
+Route::resource("teams", TeamController::class)
+    ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
+Route::post('/teams/{team}/players', [TeamController::class, 'addPlayer'])
+    ->middleware('auth')->name('teams.addPlayer');
+Route::post('/players/{player}/teams', [PlayerController::class, 'addTeam'])
+    ->middleware('auth')->name('players.addTeam');
+Route::post('/tournois/{tournoi}/teams', [TournoiController::class, 'addTeam'])
+    ->middleware('auth')->name('tournois.addTeam');
 
 //Language MiddleWare
 Route::post('/langue', function (Request $request) {

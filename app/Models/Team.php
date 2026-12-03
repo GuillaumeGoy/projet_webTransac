@@ -16,7 +16,7 @@ class Team extends Model
 
     public function tournoi(): BelongsTo
     {
-        return $this->belongsTo(Tournoi::class);
+        return $this->belongsTo(Tournoi::class, 'tournois_id');
     }
 
     public function players(): HasMany

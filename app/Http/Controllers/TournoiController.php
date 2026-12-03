@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Team;
 use App\Models\Tournoi;
 use Illuminate\Contracts\View\View;
 use App\Http\Requests\EnregistrerTournoiRequest;
@@ -71,8 +72,11 @@ class TournoiController extends Controller
     public function show(Tournoi $tournoi): View
     {
         //
+        $teams = Team::orderBy('name')->get();
+
         return view('tournois.show', [
             'tournoi' => $tournoi->load('user'),
+            'teams' => $teams,
         ]);
     }
 
@@ -130,6 +134,23 @@ class TournoiController extends Controller
 
         return redirect()->route('tournois.index')
             ->with('status', "tournoi supprime");
+    }
+
+    /**
+     * Assign a team to the tournament.
+     */
+    public function addTeam(Request $request, Tournoi $tournoi): RedirectResponse
+    {
+        $data = $request->validate([
+            'teams_id' => ['required', 'exists:teams,id'],
+        ]);
+
+        Team::whereKey($data['teams_id'])->update([
+            'tournois_id' => $tournoi->id,
+        ]);
+
+        return redirect()->route('tournois.show', $tournoi)
+            ->with('status', 'Equipe ajoutée au tournoi.');
     }
 
     //Delete image

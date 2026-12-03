@@ -4,6 +4,7 @@
 <h1>Tournois En Cour ou prochain</h1>
 <nav class="actions">
     <a class="button" href="{{ route('players.index') }}">Voir les joueurs</a>
+    <a class="button" href="{{ route('teams.index') }}">Voir les equipes</a>
     @auth
     <a class="button" href="{{route('tournois.create')}}">Rajouter un tournois</a>
     <a class="button" href="{{route('players.create')}}">Rajouter un joueur</a>

@@ -33,7 +33,7 @@ class EnregistrerPlayerApiRequest extends FormRequest
         return [
             'name' => [$presence, 'string', 'max:120'],
             'team_id' => ['sometimes', 'nullable', 'int', 'max:200'],
-            'user_id' => [$presence, 'int', 'max:200'],
+
         ];
     }
 }

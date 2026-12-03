@@ -30,6 +30,18 @@
 <p>Aucune equipe rajoute.</p>
 @endforelse
 
+<h2>Ajouter une equipe</h2>
+<form method="post" action="{{ route('tournois.addTeam', $tournoi) }}">
+    @csrf
+    <label for="teams_id">Equipe</label>
+    <select id="teams_id" name="teams_id">
+        @foreach ($teams as $team)
+        <option value="{{ $team->id }}">{{ $team->name }}</option>
+        @endforeach
+    </select>
+    <button type="submit">Ajouter</button>
+</form>
+
 @can('update',$tournoi)
 <p><a href=" {{route('tournois.edit', $tournoi)}}">Edit tournois</a></p>
 

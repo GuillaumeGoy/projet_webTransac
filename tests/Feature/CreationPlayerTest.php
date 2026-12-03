@@ -176,6 +176,64 @@ class CreationPlayerTest extends TestCase
             ->assertSee('Modifier un joueur');
     }
 
+    public function test_une_equipe_peut_etre_ajoutee_au_joueur(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $player = Player::create([
+            'name' => 'Joueur sans equipe',
+            'user_id' => $user->id,
+        ]);
+        $team = Team::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('players.addTeam', $player), [
+                'teams_id' => $team->id,
+            ])
+            ->assertRedirect(route('players.show', $player));
+
+        $this->assertDatabaseHas('players', [
+            'id' => $player->id,
+            'teams_id' => $team->id,
+        ]);
+    }
+
+    public function test_l_equipe_dun_joueur_peut_etre_retiree(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $team = Team::factory()->create();
+        $player = Player::create([
+            'name' => 'Joueur avec equipe',
+            'user_id' => $user->id,
+            'teams_id' => $team->id,
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('players.addTeam', $player), [
+                'teams_id' => '',
+            ])
+            ->assertRedirect(route('players.show', $player));
+
+        $this->assertDatabaseHas('players', [
+            'id' => $player->id,
+            'teams_id' => null,
+        ]);
+    }
+
+    public function test_la_page_dun_joueur_affiche_le_menu_des_equipes(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $team = Team::factory()->create(['name' => 'Equipe du menu']);
+        $player = Player::create([
+            'name' => 'Joueur menu',
+            'user_id' => $user->id,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('players.show', $player))
+            ->assertOk()
+            ->assertSee('Equipe du menu');
+    }
+
     public function test_un_joueur_peut_etre_supprime(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);

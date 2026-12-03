@@ -6,6 +6,7 @@ use App\Http\Requests\EnregistrerPlayerRequest;
 use App\Models\Player;
 use App\Models\Team;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PlayerController extends Controller
@@ -52,8 +53,11 @@ class PlayerController extends Controller
      */
     public function show(Player $player): View
     {
+        $teams = Team::orderBy('name')->get();
+
         return view('players.show', [
             'player' => $player->load(['team', 'user']),
+            'teams' => $teams,
         ]);
     }
 
@@ -92,5 +96,22 @@ class PlayerController extends Controller
 
         return redirect()->route('players.index')
             ->with('status', 'Joueur supprimé.');
+    }
+
+    /**
+     * Assign a team to the player.
+     */
+    public function addTeam(Request $request, Player $player): RedirectResponse
+    {
+        $data = $request->validate([
+            'teams_id' => ['nullable', 'exists:teams,id'],
+        ]);
+
+        $player->update([
+            'teams_id' => $data['teams_id'] ?? null,
+        ]);
+
+        return redirect()->route('players.show', $player)
+            ->with('status', 'Equipe du joueur modifiée.');
     }
 }
