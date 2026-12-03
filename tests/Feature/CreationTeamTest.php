@@ -118,6 +118,23 @@ class CreationTeamTest extends TestCase
             ->assertSee('Equipe visible');
     }
 
+    public function test_l_index_des_equipes_lie_vers_la_creation(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+
+        $this->actingAs($user)
+            ->get(route('teams.index'))
+            ->assertOk()
+            ->assertSee('href="' . route('teams.create') . '"', false);
+    }
+
+    public function test_le_bouton_d_ajout_n_est_pas_affiche_si_non_connecte(): void
+    {
+        $this->get(route('teams.index'))
+            ->assertOk()
+            ->assertDontSee('href="' . route('teams.create') . '"', false);
+    }
+
     public function test_la_page_dune_equipe_est_affichee(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);

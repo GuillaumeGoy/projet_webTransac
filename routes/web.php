@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Http\Controllers\AdministrationController;
 use App\Http\Controllers\TournoiController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\TeamController;
@@ -33,8 +34,10 @@ Route::post('/connexion', [AuthController::class, 'login'])
 Route::post('/deconnexion', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
 Route::middleware(['auth', EnsureManager::class])->group(function () {
-    Route::get('/administration', fn() => 'Administration')
+    Route::get('/administration', [AdministrationController::class, 'index'])
         ->name('admin.index');
+    Route::post('/administration/users/{user}/role', [AdministrationController::class, 'updateRole'])
+        ->name('admin.updateRole');
 });
 
 //Tournois Routes

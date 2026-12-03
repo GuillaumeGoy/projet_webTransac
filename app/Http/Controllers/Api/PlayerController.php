@@ -30,7 +30,7 @@ class PlayerController extends Controller
         $data = $request->safe();
 
         try {
-            $player = $request->user()->player()->create([
+            $player = $request->user()->players()->create([
                 ...$data,
 
             ]);

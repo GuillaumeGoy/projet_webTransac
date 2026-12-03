@@ -4,6 +4,11 @@
 
 @section('content')
 <h1>Equipes</h1>
+<nav class="actions">
+    @auth
+    <a class="button" href="{{ route('teams.create') }}">Ajouter une equipe</a>
+    @endauth
+</nav>
 
 @forelse ($teams as $team)
 <article>

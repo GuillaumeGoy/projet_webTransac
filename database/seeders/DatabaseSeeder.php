@@ -18,19 +18,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-
-
-        $user = User::factory()->create([
+        $admin = User::factory()->create([
             'name' => 'Admin du site',
             'email' => 'admin@example.test',
+            'role' => User::ROLE_MOD,
         ]);
 
         Tournoi::factory()
             ->count(12)
-            ->has(Team::factory()->count(2)->has(Player::factory()->count(5)))
+            ->has(Team::factory()->count(2)->has(Player::factory()->count(5), 'players'))
             ->create();
 
+        Tournoi::factory()->noStarted()->create(['user_id' => $admin->id]);
 
-        Tournoi::factory()->noStarted()->create(['user_id' => $user->id]);
+        //Equipes sans tournoi
+        Team::factory()->count(3)->create(['tournois_id' => null]);
     }
 }
