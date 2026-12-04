@@ -64,6 +64,11 @@ Route::post('/players/{player}/teams', [PlayerController::class, 'addTeam'])
 Route::post('/tournois/{tournoi}/teams', [TournoiController::class, 'addTeam'])
     ->middleware('auth')->name('tournois.addTeam');
 
+//SPA (Vue)
+Route::view('/app/{path?}', 'spa')
+    ->where('path', '.*')
+    ->name('spa');
+
 //Language MiddleWare
 Route::post('/langue', function (Request $request) {
     $data = $request->validate([
