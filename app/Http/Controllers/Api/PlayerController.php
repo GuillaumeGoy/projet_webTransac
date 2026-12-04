@@ -18,6 +18,8 @@ class PlayerController extends Controller
     public function index()
     {
         $players = Player::query()
+            ->whereNotNull('teams_id')
+            ->with('user:id,name')
             ->paginate(10);
 
         return PlayerResource::collection($players);
