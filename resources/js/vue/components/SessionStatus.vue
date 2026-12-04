@@ -20,5 +20,8 @@ onMounted(async () => {
     <div v-if="currentUser">
         <span>Connecté : {{ currentUser.name }}</span>
     </div>
-    <a v-else href="/connexion">Connexion</a>
+    <template v-else>
+        <a href="/connexion">Connexion</a>
+        <a href="/inscription">Inscription</a>
+    </template>
 </template>

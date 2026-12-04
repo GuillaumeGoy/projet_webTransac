@@ -14,7 +14,7 @@ use App\Http\Controllers\CompteController;
 use App\Http\Middleware\EnsureManager;
 
 
-Route::get('/', [TournoiController::class, 'index'])->name("home");
+Route::view('/', 'spa')->name("home");
 
 //User Routes
 Route::get('/compte', [CompteController::class, 'show'])
