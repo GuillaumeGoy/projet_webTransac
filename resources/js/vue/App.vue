@@ -4,7 +4,7 @@ import SessionStatus from "./components/SessionStatus.vue";
 
 <template>
     <nav>
-        <RouterLink :to="{ name: 'articles' }">Articles</RouterLink>
+        <RouterLink :to="{ name: 'tournois' }">Tournois</RouterLink>
         <SessionStatus />
     </nav>
 

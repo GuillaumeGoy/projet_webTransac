@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Models\Team;
 use App\Models\Tournoi;
@@ -17,12 +18,16 @@ class TournoiController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): View
+    public function index(Request $request): View|JsonResponse
     {
         //
         $tournois = Tournoi::query()
             ->with('user:id,name')
             ->paginate(10);
+
+        if ($request->wantsJson()) {
+            return response()->json($tournois);
+        }
 
         return view('tournois.index', compact('tournois'));
     }
@@ -69,9 +74,13 @@ class TournoiController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Tournoi $tournoi): View
+    public function show(Request $request, Tournoi $tournoi): View|JsonResponse
     {
         //
+        if ($request->wantsJson()) {
+            return response()->json(['data' => $tournoi->load('user')]);
+        }
+
         $teams = Team::orderBy('name')->get();
 
         return view('tournois.show', [

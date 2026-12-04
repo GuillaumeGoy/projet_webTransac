@@ -20,12 +20,12 @@ watch(
         try {
             const response = await api.get(`/tournois/${id}`);
             if (id !== route.params.id) return;
-            article.value = response.data.data;
+            tournoi.value = response.data.data;
         } catch (error) {
             if (id !== route.params.id) return;
             notFound.value = error.response?.status === 404;
             if (!notFound.value) {
-                errorMessage.value = "Impossible de charger cet article.";
+                errorMessage.value = "Impossible de charger ce tournoi.";
             }
         } finally {
             if (id === route.params.id) loading.value = false;
@@ -39,8 +39,11 @@ watch(
     <p v-if="loading">Chargement...</p>
     <p v-else-if="notFound">Ressource introuvable.</p>
     <p v-else-if="errorMessage" role="alert">{{ errorMessage }}</p>
-    <tournoi v-else-if="tournoi">
-        <h1>{{ tournoi.title }}</h1>
-        <p>{{ tournoi.content }}</p>
-    </tournoi>
+    <article v-else-if="tournoi">
+        <h1>{{ tournoi.tour_name }}</h1>
+        <p>Lieu : {{ tournoi.location_name }}</p>
+        <p>Créé le : {{ tournoi.created_at }}</p>
+        <p v-if="tournoi.user">Organisateur : {{ tournoi.user.name }}</p>
+        <img v-if="tournoi.image_path" :src="`/storage/${tournoi.image_path}`" :alt="tournoi.tour_name">
+    </article>
 </template>

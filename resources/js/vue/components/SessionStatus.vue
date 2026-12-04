@@ -6,7 +6,7 @@ const currentUser = ref(null);
 
 onMounted(async () => {
     try {
-        const response = await api.get("/me");
+        const response = await api.get("/api/me");
         currentUser.value = response.data.user;
     } catch (error) {
         if (error.response?.status !== 401) {

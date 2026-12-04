@@ -26,12 +26,12 @@ onMounted(() => loadTournois());
 <template>
     <p v-if="loading">Chargement...</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-    <p v-else-if="articles.length === 0">Aucun tournoi.</p>
+    <p v-else-if="tournois.length === 0">Aucun tournoi.</p>
 
     <ul v-else>
         <li v-for="tournoi in tournois" :key="tournoi.id">
             <RouterLink :to="{ name: 'tournoi', params: { id: tournoi.id } }">
-                {{ tournoi.title }}
+                {{ tournoi.tour_name }}
             </RouterLink>
         </li>
     </ul>
